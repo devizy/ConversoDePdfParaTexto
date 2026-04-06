@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor Pdf e Texto</title>
+</head>
+<body>
+    <header><h1>Conversor Pdf e Texto</h1> </header>
+
+<main><h2>Explicação da ferramenta:</h2>
+    <p>Esta ferramenta é um conversor de arquivos PDF para texto e vice-versa. 
+        Ela permite que você selecione um arquivo de PDF ou de texto do seu dispositivo
+         e converta seu conteúdo em formato de texto e de PDF, facilitando a leitura e a edição do conteúdo extraído.</p>
+<section>
+    <h3>Instruções de uso:</h3>
+    <p>1. Selecione o arquivo PDF ou de texto que deseja converter usando o botão "Escolher arquivo".</p>
+    <p>2. Clique no botão "Converter" para iniciar o processo de conversão.</p>
+    <p>3. Após a conversão, o arquivo convertido estará disponível para download.</p>
+    <input type="file" id="fileInput" accept=".pdf, .txt">
+    <button id="btnConverter">Converter</button>
+</section>
+</main>
+<footer></footer>
+
+<script>
+    document.getElementById("btnConverter").addEventListener("click", async function () {
+
+        const input = document.getElementById("fileInput");
+        const file = input.files[0];
+
+        if (!file) {
+            alert("Selecione um arquivo!");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("arquivo", file);
+
+        try {
+            const response = await fetch("http://localhost:8080/upload", {
+                method: "POST",
+                body: formData
+            });
+
+            // 🔥 MUDANÇA PRINCIPAL
+            const blob = await response.blob();
+
+            const link = document.createElement("a");
+            link.href = window.URL.createObjectURL(blob);
+            link.download = "resultado.txt";
+            link.click();
+
+        } catch (error) {
+            console.error(error);
+            alert("Erro ao enviar arquivo!");
+        }
+    });
+</script>
+
+</body>
+</html>
