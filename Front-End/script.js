@@ -15,7 +15,7 @@ document.getElementById("btnConverter").addEventListener("click", async function
     try {
         msg.innerText = "Convertendo... ⏳";
 
-        const response = await fetch("http://localhost:8081/upload", {
+        const response = await fetch("http://localhost:8081/pdf", {
             method: "POST",
             body: formData
         });
